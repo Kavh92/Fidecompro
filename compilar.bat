@@ -13,8 +13,8 @@ if errorlevel 1 (
 if not exist build mkdir build
 if not exist build\classes mkdir build\classes
 
-(for /r src\main\java %%f in (*.java) do (
-    set "ruta=%%f"
+(for /d %%p in (src\main\java\fidecompro\*) do for %%f in ("%%p\*.java") do (
+    set "ruta=%%~f"
     echo "!ruta:\=/!"
 )) > build\sources.txt
 
