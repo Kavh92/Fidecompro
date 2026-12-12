@@ -1,13 +1,20 @@
 @echo off
 setlocal EnableDelayedExpansion
 
-cd /d "%~dp0"
+cd /d "%~dp0" || exit /b 1
+
+where javac >nul 2>&1
+if errorlevel 1 (
+    echo Agregue el bin del JDK 17 o superior al PATH.
+    pause
+    exit /b 1
+)
 
 if not exist build mkdir build
 if not exist build\classes mkdir build\classes
 
-(for /r src\main\java %%f in (*.java) do (
-    set "ruta=%%f"
+(for /d %%p in (src\main\java\fidecompro\*) do for %%f in ("%%p\*.java") do (
+    set "ruta=%%~f"
     echo "!ruta:\=/!"
 )) > build\sources.txt
 
